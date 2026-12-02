@@ -1,47 +1,82 @@
-let conformation = confirm("Ready to play the game??");
-
-if (conformation) {
+function snakeWaterGunGame() {
     alert("This game will be of 10 rounds");
+
     const computerOptions = {
         1: "snake",
         2: "water",
         3: "gun"
-    }
+    };
 
-    let computerChoice = computerOptions[Math.floor(Math.random() * 3) + 1];
-    let userChoice;
-    let comptuerPoints = 0;
+    let computerPoints = 0;
     let userPoints = 0;
     let drawPoints = 0;
     let roundCount = 0;
-    let maxRoundCount = 10;
+    const maxRoundCount = 10;
+
     while (roundCount < maxRoundCount) {
-        userChoice = prompt("Choose between Snake, Water and Gun: (small letters are recommanded)");
-        if (userChoice == "snake" && computerChoice == "water") {
-            userPoints++;
+        let computerChoice =
+            computerOptions[Math.floor(Math.random() * 3) + 1];
+
+        let userChoice = prompt(
+            "Choose between Snake, Water and Gun:"
+        );
+
+        if (userChoice === null) {
+            alert("Game cancelled!");
+            return;
         }
-        else if (userChoice == "snake" && computerChoice == "gun") {
-            computerChoice++;
+
+        userChoice = userChoice.toLowerCase().trim();
+
+        if (!["snake", "water", "gun"].includes(userChoice)) {
+            alert("Invalid choice! Please enter snake, water or gun.");
+            continue;
         }
-        else if (userChoice == "water" && computerChoice == "snake") {
-            comptuerPoints++;
-        }
-        else if (userChoice == "water" && computerChoice == "gun") {
-            userPoints++;
-        }
-        else if (userChoice == "gun" && computerChoice == "snake") {
-            userPoints++;
-        }
-        else if (userChoice == "gun" && computerChoice == "water") {
-            comptuerPoints++;
-        }
-        else if (userChoice == computerChoice) {
+
+        roundCount++;
+
+        if (userChoice === computerChoice) {
             drawPoints++;
         }
-        else {
-            alert("Your entered value is incorrect or you have used any Capital letter.");
+        else if (
+            (userChoice === "snake" && computerChoice === "water") ||
+            (userChoice === "water" && computerChoice === "gun") ||
+            (userChoice === "gun" && computerChoice === "snake")
+        ) {
+            userPoints++;
         }
-        roundCount++;
+        
+        else {
+            computerPoints++;
+        }
+
+        alert(
+            `Round ${roundCount}\n` +
+            `Your choice: ${userChoice}\n` +
+            `Computer choice: ${computerChoice}\n` +
+            `Your score: ${userPoints}\n` +
+            `Computer score: ${computerPoints}\n` +
+            `Draws: ${drawPoints}`
+        );
     }
-    alert(`The results are : \n Computer's Score : ${comptuerPoints} \n Your Score : ${userPoints} \n Number of Draw : ${drawPoints}`);
+
+    alert(
+        `Final Results:\n` +
+        `Computer's Score: ${computerPoints}\n` +
+        `Your Score: ${userPoints}\n` +
+        `Number of Draws: ${drawPoints}\n\n` +
+        (userPoints > computerPoints
+            ? "Congratulations! You won!"
+            : userPoints < computerPoints
+                ? "Computer won! Better luck next time!"
+                : "The game is a draw!")
+    );
+}
+
+let confirmation = confirm("Ready to play the game?");
+
+while (confirmation) {
+    snakeWaterGunGame();
+
+    confirmation = confirm("Do you want to play again?");
 }
